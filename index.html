@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Cybersecurity portfolio of [hassaan nadeem], a student at Emerson University.">
+  <title>[hassaan nadeem] | Cybersecurity Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #111b2d;
+      --surface-raised: #152238;
+      --border: #263650;
+      --text: #edf3fa;
+      --muted: #a7b6c9;
+      --accent: #55d6be;
+      --accent-strong: #8ce9d9;
+      --accent-ink: #09211e;
+      --max-width: 1080px;
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 2%, rgb(85 214 190 / 8%), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: var(--accent-strong); }
+    a:hover { color: var(--text); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .wrap { width: min(var(--max-width), calc(100% - 3rem)); margin-inline: auto; }
+    .skip-link {
+      position: absolute;
+      top: -4rem;
+      left: 1rem;
+      z-index: 20;
+      padding: .65rem 1rem;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-radius: 8px;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgb(11 18 32 / 90%);
+      border-bottom: 1px solid rgb(38 54 80 / 75%);
+      backdrop-filter: blur(14px);
+    }
+    .nav-row {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .brand {
+      color: var(--text);
+      font-weight: 750;
+      letter-spacing: -.03em;
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 1.4rem; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .92rem;
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--accent-strong); }
+    .nav-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: .45rem .7rem;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+    }
+
+    main { overflow: hidden; }
+    .hero {
+      min-height: 570px;
+      display: grid;
+      align-items: center;
+      padding-block: 6rem 5.5rem;
+    }
+    .hero-content { max-width: 790px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      color: var(--accent-strong);
+      font-size: .83rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px var(--accent);
+    }
+    h1 {
+      max-width: 800px;
+      margin: 1.1rem 0 .65rem;
+      font-size: clamp(2.8rem, 8vw, 5.7rem);
+      line-height: 1.02;
+      letter-spacing: -.065em;
+    }
+    h1 span { color: var(--accent); }
+    .hero-title { margin: 0; color: var(--text); font-size: clamp(1.15rem, 2.4vw, 1.45rem); font-weight: 600; }
+    .hero-copy { max-width: 660px; margin: 1.2rem 0 0; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: .65rem 1.05rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      color: var(--text);
+      font-weight: 650;
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--text); }
+    .button-primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+    .button-primary:hover { background: var(--accent-strong); color: var(--accent-ink); }
+
+    .section { padding-block: 5rem; border-top: 1px solid rgb(38 54 80 / 65%); }
+    .section-heading { max-width: 680px; margin-bottom: 2rem; }
+    .section-kicker { margin: 0 0 .45rem; color: var(--accent); font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.2; letter-spacing: -.045em; }
+    .section-intro { margin: .75rem 0 0; color: var(--muted); }
+    .prose { max-width: 760px; color: var(--muted); font-size: 1.04rem; }
+    .prose p { margin: 0 0 1rem; }
+    .prose strong { color: var(--text); }
+
+    .skills-grid, .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .card {
+      padding: 1.35rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgb(21 34 56 / 82%), rgb(17 27 45 / 92%));
+    }
+    .card h3 { margin: 0; font-size: 1.12rem; letter-spacing: -.02em; }
+    .card p { margin: .55rem 0 0; color: var(--muted); }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .tag {
+      display: inline-flex;
+      padding: .28rem .62rem;
+      border: 1px solid #30445e;
+      border-radius: 999px;
+      background: rgb(11 18 32 / 42%);
+      color: #c9d6e5;
+      font-size: .82rem;
+    }
+    .project-card { display: flex; flex-direction: column; min-height: 265px; }
+    .project-card .project-type { margin: 0 0 .5rem; color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .project-card .project-description { flex: 1; }
+    .project-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.15rem; }
+    .project-links a { font-size: .9rem; font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+    .split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .detail-card { min-height: 180px; }
+    .detail-card .detail-label { margin: 0 0 .55rem; color: var(--accent); font-size: .8rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .detail-card h3 { font-size: 1.2rem; }
+    .detail-card .detail-meta { margin-top: .2rem; font-size: .9rem; }
+    .contact-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: clamp(1.4rem, 4vw, 2.5rem);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(115deg, rgb(85 214 190 / 10%), var(--surface) 55%);
+    }
+    .contact-panel p { max-width: 530px; margin: .7rem 0 0; color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: .75rem 1.1rem; margin-top: 1.4rem; }
+    .contact-links a { font-weight: 650; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    .contact-mark {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 94px;
+      height: 94px;
+      border: 1px solid rgb(85 214 190 / 50%);
+      border-radius: 50%;
+      color: var(--accent);
+      font-size: 2.2rem;
+    }
+    footer { padding-block: 1.7rem; border-top: 1px solid rgb(38 54 80 / 65%); color: var(--muted); font-size: .88rem; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; }
+    footer p { margin: 0; }
+
+    @media (max-width: 720px) {
+      .wrap { width: min(var(--max-width), calc(100% - 2rem)); }
+      .hero { min-height: auto; padding-block: 5rem 4.5rem; }
+      .section { padding-block: 4rem; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        inset: 72px 0 auto;
+        padding: .7rem 1rem 1rem;
+        border-bottom: 1px solid var(--border);
+        background: #0b1220;
+      }
+      .nav-links.is-open { display: grid; gap: 0; }
+      .nav-links a { padding: .7rem .25rem; }
+      .skills-grid, .project-grid, .split-grid { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; }
+      .contact-mark { width: 66px; height: 66px; font-size: 1.6rem; }
+    }
+    @media (max-width: 440px) {
+      .contact-panel { gap: 1rem; }
+      .contact-mark { display: none; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav-row" aria-label="Main navigation">
+      <a class="brand" href="#home">[hassaan nadeem]<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-links">Menu</button>
+      <div class="nav-links" id="primary-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Edit this section with your name, role, and a concise career-focused introduction. -->
+    <section class="hero wrap" id="home" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Cybersecurity portfolio</p>
+        <h1 id="hero-title">[hassaan nadeem]<span>.</span></h1>
+        <p class="hero-title">Cybersecurity Student, Emerson University</p>
+        <p class="hero-copy">I’m building practical security skills by learning how systems fail, how to reduce risk, and how to explain findings clearly.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my projects <span aria-hidden="true">&nbsp;↓</span></a>
+          <a class="button" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Edit this section to reflect your real background, interests, and what you are learning. -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">About me</p>
+          <h2 id="about-title">Curious by nature. Careful by practice.</h2>
+        </div>
+        <div class="prose">
+          <p>I’m a cybersecurity student at Emerson University, interested in the practical work of protecting people, data, and the systems they rely on. I’m building a foundation in network security, threat analysis, and defensive testing through coursework and hands-on projects.</p>
+          <p>I value a methodical approach: understand the environment, document what I observe, and communicate useful next steps. I’m looking for opportunities to learn from experienced security teams and contribute dependable work.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Replace or reorder skills to match tools and techniques you can discuss confidently. -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">Skills</p>
+          <h2 id="skills-title">A growing, hands-on toolkit</h2>
+          <p class="section-intro">Keep this list accurate to your current experience; add proficiency context where useful.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="card">
+            <h3>Network security</h3>
+            <p>Core concepts for understanding and documenting network activity.</p>
+            <div class="skill-tags"><span class="tag">TCP/IP</span><span class="tag">DNS &amp; HTTP</span><span class="tag">Subnetting</span><span class="tag">Firewall fundamentals</span></div>
+          </article>
+          <article class="card">
+            <h3>Threat analysis</h3>
+            <p>Structured investigation with an emphasis on evidence and clear reporting.</p>
+            <div class="skill-tags"><span class="tag">Phishing indicators</span><span class="tag">Log review</span><span class="tag">Risk assessment</span><span class="tag">Incident response basics</span></div>
+          </article>
+          <article class="card">
+            <h3>Tools &amp; platforms</h3>
+            <p>Practice in controlled labs and authorized environments.</p>
+            <div class="skill-tags"><span class="tag">Wireshark</span><span class="tag">Nmap</span><span class="tag">Linux</span><span class="tag">Git &amp; GitHub</span></div>
+          </article>
+          <article class="card">
+            <h3>Programming &amp; scripting</h3>
+            <p>Using code to automate repeatable checks and make results easier to review.</p>
+            <div class="skill-tags"><span class="tag">Python</span><span class="tag">Bash</span><span class="tag">SQL fundamentals</span><span class="tag">HTML &amp; CSS</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Replace sample projects with your own work; link only to repositories and write-ups you can share. -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">Selected work</p>
+          <h2 id="projects-title">Projects in progress</h2>
+          <p class="section-intro">These examples are starting points. Replace each description, technology list, and link with your real work before publishing.</p>
+        </div>
+        <div class="project-grid">
+          <article class="card project-card">
+            <p class="project-type">Home lab · Network security</p>
+            <h3>Home Lab Network Inventory</h3>
+            <p class="project-description">A small, authorized lab exercise to map devices on a private test network, review exposed services, and document practical hardening recommendations.</p>
+            <div class="skill-tags"><span class="tag">Nmap</span><span class="tag">Linux</span><span class="tag">Python</span></div>
+            <div class="project-links"><a href="[GitHub repository URL]">GitHub repo ↗</a><a href="[Project write-up URL]">Lab write-up ↗</a></div>
+          </article>
+          <article class="card project-card">
+            <p class="project-type">Awareness · Threat analysis</p>
+            <h3>Phishing Awareness Exercise</h3>
+            <p class="project-description">A consent-based tabletop simulation using fictional messages to identify social-engineering cues, discuss safe reporting, and summarize lessons learned.</p>
+            <div class="skill-tags"><span class="tag">Threat analysis</span><span class="tag">Documentation</span><span class="tag">Security awareness</span></div>
+            <div class="project-links"><a href="[GitHub repository URL]">GitHub repo ↗</a><a href="[Project write-up URL]">Exercise notes ↗</a></div>
+          </article>
+          <article class="card project-card">
+            <p class="project-type">Assessment · Defensive security</p>
+            <h3>Practice Application Security Review</h3>
+            <p class="project-description">A report on a deliberately vulnerable training application, covering observed issues, impact, reproducible evidence, and prioritized remediation ideas.</p>
+            <div class="skill-tags"><span class="tag">OWASP Top 10</span><span class="tag">Burp Suite Community</span><span class="tag">Risk reporting</span></div>
+            <div class="project-links"><a href="[GitHub repository URL]">GitHub repo ↗</a><a href="[Assessment report URL]">Assessment report ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add only certifications earned or actively in progress, and update your education details. -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="section-kicker">Credentials</p>
+          <h2 id="education-title">Education &amp; certifications</h2>
+        </div>
+        <div class="split-grid">
+          <article class="card detail-card">
+            <p class="detail-label">Education</p>
+            <h3>Emerson University</h3>
+            <p class="detail-meta">[Degree or program] · [Expected graduation year]</p>
+            <p>[Relevant coursework, lab work, or student groups]</p>
+          </article>
+          <article class="card detail-card">
+            <p class="detail-label">Certifications</p>
+            <h3>[Certification name or “In progress”]</h3>
+            <p class="detail-meta">[Issuing organization] · [Earned or expected date]</p>
+            <p>Replace this sample with a certification you have earned or are actively pursuing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Replace contact placeholders with public professional profiles you want recruiters to use. -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <p class="section-kicker">Contact</p>
+            <h2 id="contact-title">Let’s talk security.</h2>
+            <p>I’m open to internship and entry-level opportunities, as well as conversations with people working in cybersecurity.</p>
+            <div class="contact-links">
+              <a href="mailto:[hassaan.nadeem.com@gnail.com]">[hassaan.nadeem.com@gnail.com]</a>
+              <a href="[LinkedIn profile URL]">LinkedIn ↗</a>
+              <a href="https://github.com/hassaan-nadeem-com">GitHub ↗</a>
+            </div>
+          </div>
+          <div class="contact-mark" aria-hidden="true">↗</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <p>© <span id="year">2026</span> [hassaan nadeem]</p>
+      <p>Built as a single, responsive HTML page.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".nav-toggle");
+    const navigation = document.querySelector("#primary-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      navigation.classList.toggle("is-open", !isOpen);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("is-open");
+      }
+    });
+
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
